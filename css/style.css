@@ -64,9 +64,10 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .source { --ground: var(--cobalt); color: var(--white); }
 .contact { --ground: var(--tomato); }
 .source :focus-visible { outline-color: var(--white); }
-.about .words, .projects .words { padding-block: 14svh 30svh; }
-/* a strip of the section's own colour, so words slip away before they reach the menu */
-.about .words::before, .source .words::before, .projects .words::before { content: ""; position: sticky; top: 0; z-index: 1; display: block; height: 82px; margin: 0 calc(var(--edge) * -1) -82px -2vw; background: var(--ground); }
+.about .words, .projects .words { padding-block: max(14svh, 82px) 30svh; }
+/* a strip of the section's own colour, so words slip away before they reach the menu; it starts above the first heading, never on it */
+.about .words::before, .source .words::before, .projects .words::before { content: ""; position: sticky; top: 0; z-index: 1; display: block; height: 82px; margin: -82px calc(var(--edge) * -1) 0 -2vw; background: var(--ground); }
+.source .words::before { margin-block: 0 -82px; }
 .projects .words::before { margin-inline: calc(var(--edge) * -1) -2vw; }
 
 .tiles .skills { height: calc(100svh + 17 * 92px); }
@@ -83,7 +84,7 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .tiles .names .on p { opacity: 1; visibility: visible; }
 
 .source .words { padding-block: 0 46svh; }
-.intro { min-height: 74svh; display: grid; align-content: center; gap: 24px; padding-top: 14svh; }
+.intro { min-height: 74svh; display: grid; align-content: center; gap: 24px; padding-top: max(14svh, 82px); }
 .repo { padding-top: 56px; }
 .repo h3 { font-size: clamp(30px, 3vw, 74px); }
 .repo > p { margin-top: 8px; }
