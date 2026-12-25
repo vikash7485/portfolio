@@ -3,7 +3,7 @@
 'use strict';
 window.Scenes = function (T) {
   const N = T.count, TAU = Math.PI * 2;
-  const COLOUR = { tomato: '#ff5a36', blush: '#ffd9cf', white: '#fff6f2', cobalt: '#1d34e6', ink: '#2a0b0c', pale: '#c9cdf7', red: '#f0202d' };
+  const COLOUR = { yellow: '#ffc21f', stone: '#d4d7d3', white: '#fbfbf9', cobalt: '#2057d6', ink: '#1a1c1d', grey: '#9ca2a5', red: '#e5291f' };
   const cache = {}, rgb = (h) => (cache[h] ||= [1, 3, 5].map((k) => parseInt((COLOUR[h] || h).slice(k, k + 2), 16) / 255));
   const rnd = (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }; // the same every visit
   const shade = (c, i, much = 0.1) => { const v = 1 + (rnd(i, 5) - 0.55) * much; return c.map((q) => Math.min(1, q * v)); };
@@ -65,7 +65,7 @@ window.Scenes = function (T) {
       const x = Math.floor(i / rows), late = x >= columns, y = late ? rows - 1 - (i % rows) : i % rows, up = late || !relief ? 0 : relief[i];
       const t = p * (0.55 + up + (up ? 0 : rnd(i) * 0.16)), X = box.x + (x - (columns + spare) / 2 + 0.5) * p, Y = box.y - (y - rows / 2 + 0.5) * p;
       home.set([X, Y, t / 2 + 14], i * 3); part[i] = 0;
-      T.set(i, X, Y, t / 2 + 14, p * 0.496, p * 0.496, t / 2, shade(rgb('tomato'), i, 0.12), { print: late ? 0 : 1, u: x, v: y });
+      T.set(i, X, Y, t / 2 + 14, p * 0.496, p * 0.496, t / 2, shade(rgb('yellow'), i, 0.12), { print: late ? 0 : 1, u: x, v: y });
     }
     return list;
   };
@@ -86,21 +86,22 @@ window.Scenes = function (T) {
     for (let k = 0; k < 8; k++) {
       const a = ((k < 4 ? k * 2 + 1 : (k - 4) * 2) * Math.PI) / 4, main = k >= 4, r = main ? 24 : 16, waist = main ? 9.2 : 8.6;
       const tip = [C + Math.sin(a) * r, C - Math.cos(a) * r];
-      for (const s of [-1, 1]) { const b = a + s * Math.PI / 4, w = [C + Math.sin(b) * waist, C - Math.cos(b) * waist]; layers.push([main ? (s < 0 ? 'cobalt' : 'white') : (s < 0 ? 'tomato' : 'blush'), poly(C, C, ...w, ...tip), main ? 0.55 : 0]); }
+      for (const s of [-1, 1]) { const b = a + s * Math.PI / 4, w = [C + Math.sin(b) * waist, C - Math.cos(b) * waist]; layers.push([main ? (s < 0 ? 'cobalt' : 'white') : (s < 0 ? 'yellow' : 'stone'), poly(C, C, ...w, ...tip), main ? 0.55 : 0]); }
     }
     return { box: [48, 48], layers };
   };
   const ART = {
-    solved: () => digits(String(N), 'tomato'),
+    solved: () => digits(String(N), 'yellow'),
     star,
     play: () => ({ box: [24, 17], layers: [['red', rect(0, 0, 24, 17, 4.4)], ['white', poly(9.4, 4.7, 16.2, 8.5, 9.4, 12.3), 0.7]] }),
-    house: () => ({ box: [31, 29], layers: [['ink', rect(0.5, 27.4, 30, 1.6)], ['cobalt', rect(22.4, 1.6, 3.4, 10), 0.6], ['white', rect(4, 11, 23, 16.4)], ['cobalt', rect(13, 18, 5, 9.4), 0.35], ['ink', rect(6.8, 16.4, 4, 4.6)], ['ink', rect(20.2, 16.4, 4, 4.6)], ['tomato', poly(15.5, 0, 31, 13.6, 0, 13.6), 0.9]] }),
-    envelope: () => ({ box: [36, 25], layers: [['white', rect(0, 0, 36, 25, 1.6)], ['blush', poly(0.6, 0, 35.4, 0, 18, 14.6), 0.9], ['ink', (c) => { c.lineWidth = 1.2; c.beginPath(); c.moveTo(0.5, 0.9); c.lineTo(18, 15.6); c.lineTo(35.5, 0.9); c.moveTo(0.8, 24.2); c.lineTo(12.6, 11.8); c.moveTo(35.2, 24.2); c.lineTo(23.4, 11.8); c.stroke(); }, 0.25], ['cobalt', (c) => { c.beginPath(); c.arc(18, 14.4, 3.1, 0, TAU); c.fill(); }, 1.5]] }),
+    house: () => ({ box: [31, 29], layers: [['ink', rect(0.5, 27.4, 30, 1.6)], ['cobalt', rect(22.4, 1.6, 3.4, 10), 0.6], ['white', rect(4, 11, 23, 16.4)], ['cobalt', rect(13, 18, 5, 9.4), 0.35], ['ink', rect(6.8, 16.4, 4, 4.6)], ['ink', rect(20.2, 16.4, 4, 4.6)], ['yellow', poly(15.5, 0, 31, 13.6, 0, 13.6), 0.9]] }),
+    envelope: () => ({ box: [36, 25], layers: [['white', rect(0, 0, 36, 25, 1.6)], ['stone', poly(0.6, 0, 35.4, 0, 18, 14.6), 0.9], ['ink', (c) => { c.lineWidth = 1.2; c.beginPath(); c.moveTo(0.5, 0.9); c.lineTo(18, 15.6); c.lineTo(35.5, 0.9); c.moveTo(0.8, 24.2); c.lineTo(12.6, 11.8); c.moveTo(35.2, 24.2); c.lineTo(23.4, 11.8); c.stroke(); }, 0.25], ['cobalt', (c) => { c.beginPath(); c.arc(18, 14.4, 3.1, 0, TAU); c.fill(); }, 1.5]] }),
     // the resume: 26 by 37 tiles is 962, and almost exactly the shape of an A4 page
     resume: () => ({ box: [28, 41], layers: [['white', rect(1, 2, 26, 37)],
       ['ink', bars([4, 5, 12, 2], [4, 11, 6], [4, 18, 9], [4, 28, 6]), 0.45],
-      ['#d9a698', bars([4, 8, 9], [4, 13, 20], [4, 15, 14], [6, 20, 18], [6, 22, 13], [6, 24, 16], [6, 30, 17], [6, 32, 12], [6, 34, 18]), 0.25],
-      ['tomato', bars([19, 4, 1, 2], [23, 4, 1, 2], [20, 6, 1, 2], [22, 6, 1, 2], [21, 8, 1], [4, 20, 1], [4, 22, 1], [4, 24, 1], [4, 30, 1], [4, 32, 1], [4, 34, 1]), 0.7]] }),
+      ['#b0b4b1', bars([4, 8, 9], [4, 13, 20], [4, 15, 14], [6, 20, 18], [6, 22, 13], [6, 24, 16], [6, 30, 17], [6, 32, 12], [6, 34, 18]), 0.25],
+      ['yellow', bars([18, 3, 7, 7], [4, 20, 1], [4, 22, 1], [4, 24, 1], [4, 30, 1], [4, 32, 1], [4, 34, 1]), 0.55],
+      ['ink', bars([19, 4, 1, 2], [23, 4, 1, 2], [20, 6, 1, 2], [22, 6, 1, 2], [21, 8, 1]), 0.85]] }),
     tick: () => ({ box: [28, 22], layers: [['white', (c) => { c.lineWidth = 6.2; c.beginPath(); c.moveTo(3.6, 11.4); c.lineTo(10.6, 18.2); c.lineTo(24.4, 3.8); c.stroke(); }]] }),
   };
 
@@ -115,7 +116,7 @@ window.Scenes = function (T) {
       },
       pick(k, force) {
         if (k === this.at && !force) return; this.at = k; const g = this.groups[k];
-        for (let i = 0; i < N; i++) { const me = part[i] === k, mate = k >= 0 && this.groups[part[i]] === g; shift(i, me ? unit * 0.9 : 0, 0, me ? unit * 3.6 : mate ? unit * 0.5 : 0); T.tint(i, shade(rgb(me ? 'tomato' : mate || k < 0 ? 'white' : 'pale'), i)); }
+        for (let i = 0; i < N; i++) { const me = part[i] === k, mate = k >= 0 && this.groups[part[i]] === g; shift(i, me ? unit * 0.9 : 0, 0, me ? unit * 3.6 : mate ? unit * 0.5 : 0); T.tint(i, shade(rgb(me ? 'yellow' : mate || k < 0 ? 'white' : 'grey'), i)); }
       },
     },
 
@@ -125,7 +126,7 @@ window.Scenes = function (T) {
       leak(i) { const x = (home[i * 3] - this.box.x) / unit, y = (home[i * 3 + 1] - this.box.y) / unit; return Math.hypot((x - 5) * 0.85, y - 8.2) < 2.9 + rnd(i, 4) * 0.7 && home[i * 3 + 2] > unit; },
       to(state) {
         this.state = state;
-        for (let i = 0; i < N; i++) if (this.leak(i)) { const bad = state === 'leak'; shift(i, 0, 0, bad ? unit * (0.9 + rnd(i, 2) * 1.7) : 0); T.turn(i, bad ? (rnd(i, 3) - 0.5) * 1.3 : 0, bad ? (rnd(i, 4) - 0.5) * 1.1 : 0); T.tint(i, shade(rgb(bad ? 'ink' : 'tomato'), i)); }
+        for (let i = 0; i < N; i++) if (this.leak(i)) { const bad = state === 'leak'; shift(i, 0, 0, bad ? unit * (0.9 + rnd(i, 2) * 1.7) : 0); T.turn(i, bad ? (rnd(i, 3) - 0.5) * 1.3 : 0, bad ? (rnd(i, 4) - 0.5) * 1.1 : 0); T.tint(i, shade(rgb(bad ? 'ink' : 'yellow'), i)); }
         this.on?.(state);
       },
       tick(dt) { this.since += dt; if (this.state === 'fine' && this.since > 1.5) this.to('leak'); },
@@ -135,7 +136,7 @@ window.Scenes = function (T) {
 
     // Agent memory: a long chat; asking brings the messages that matter to the front
     chat: {
-      ink: (mine, text) => (mine ? (text ? '#8d99f4' : 'cobalt') : text ? '#d9b3a8' : 'white'),
+      ink: (mine, text) => (mine ? (text ? '#94aeec' : 'cobalt') : text ? '#b9bdba' : 'white'),
       build(box) {
         const ratio = box.w / box.h, tall = 5, space = 1.1; let best;
         for (let k = 5; k < 14; k++) { const average = (N + 3 * k) / (tall * k), across = average / 0.72, down = k * (tall + space) - space, off = Math.abs(Math.log(across / down / ratio)); if (!best || off < best.off) best = { off, k, average, across: Math.ceil(across), down }; }
@@ -151,7 +152,7 @@ window.Scenes = function (T) {
         this.many = k; this.found = []; list.sort((a, b) => a.x - b.x || a.y - b.y); this.text = list.map((t) => t.text); lay({ w: across, h: down, list }, box, { thick: 0.36, sort: false });
       },
       ask(q) { const older = this.many - 3, a = (q * 3 + 1) % older, b = (a + 2 + q) % older; this.found = a === b ? [a, (a + 3) % older] : [a, b]; this.show(); return this.found.length; },
-      show() { const f = this.found, any = f.length > 0; for (let i = 0; i < N; i++) { const hit = f.includes(part[i]), mine = part[i] % 2 === 0; shift(i, hit ? (mine ? -1 : 1) * unit * 1.6 : 0, 0, hit ? unit * 4.4 : any ? -unit * 0.25 : 0); T.tint(i, shade(rgb(hit ? (this.text[i] ? 'white' : 'tomato') : this.ink(mine, this.text[i])), i)); } },
+      show() { const f = this.found, any = f.length > 0; for (let i = 0; i < N; i++) { const hit = f.includes(part[i]), mine = part[i] % 2 === 0; shift(i, hit ? (mine ? -1 : 1) * unit * 1.6 : 0, 0, hit ? unit * 4.4 : any ? -unit * 0.25 : 0); T.tint(i, shade(rgb(hit ? (this.text[i] ? 'white' : 'yellow') : this.ink(mine, this.text[i])), i)); } },
     },
 
     // MediaShift: a sound wave you can trim
@@ -160,10 +161,10 @@ window.Scenes = function (T) {
       build(box) {
         const c = this.c = box.w / box.h > 1.1 ? 45 : 33, size = Array.from({ length: c }, (_, k) => { const x = k / (c - 1); return 0.16 + Math.pow(Math.sin(Math.PI * clamp(x * 1.04 - 0.02, 0, 1)), 0.7) * (0.36 + 0.64 * Math.abs(Math.sin(k * 0.9) * Math.cos(k * 0.37 + 1))); }), sum = size.reduce((a, b) => a + b, 0);
         const n = size.map((v) => Math.floor((v / sum) * N)); let rest = N - n.reduce((a, b) => a + b, 0); for (let k = Math.floor(c / 2); rest > 0; k = (k + 7) % c, rest--) n[k]++;
-        const tall = Math.max(...n), list = []; n.forEach((m, k) => { for (let j = 0; j < m; j++) list.push({ x: k * 1.3, y: (tall - m) / 2 + j, colour: 'tomato', part: k, slot: j - (m - 1) / 2 }); });
+        const tall = Math.max(...n), list = []; n.forEach((m, k) => { for (let j = 0; j < m; j++) list.push({ x: k * 1.3, y: (tall - m) / 2 + j, colour: 'yellow', part: k, slot: j - (m - 1) / 2 }); });
         list.sort((a, b) => a.x - b.x || a.y - b.y); this.slot = list.map((t) => t.slot); this.beat = 0; this.box = box; lay({ w: c * 1.3 - 0.3, h: tall, list }, box, { thick: 0.5, sort: false }); this.trim(this.from, this.to);
       },
-      trim(a, b) { this.from = a; this.to = b; for (let i = 0; i < N; i++) { const x = part[i] / (this.c - 1), keep = x >= a - 0.004 && x <= b + 0.004; T.tint(i, shade(rgb(keep ? 'tomato' : 'white'), i)); } },
+      trim(a, b) { this.from = a; this.to = b; for (let i = 0; i < N; i++) { const x = part[i] / (this.c - 1), keep = x >= a - 0.004 && x <= b + 0.004; T.tint(i, shade(rgb(keep ? 'yellow' : 'white'), i)); } },
       tick(dt) { // the part you keep plays, the rest lies flat
         this.beat += dt; const t = this.beat;
         for (let i = 0; i < N; i++) { const k = part[i], x = k / (this.c - 1), keep = x >= this.from - 0.004 && x <= this.to + 0.004, s = keep ? 0.66 + 0.34 * Math.sin(t * 3.1 + k * 0.55) * Math.sin(t * 1.7 + k * 1.31) : 0.3; T.move(i, home[i * 3], this.box.y - this.slot[i] * unit * s, home[i * 3 + 2] + (keep ? unit * 1.1 : 0)); T.stretch(i, unit * 0.48 * s); }
@@ -175,12 +176,12 @@ window.Scenes = function (T) {
       build(box) {
         const wide = box.w / box.h > 1.15, cw = wide ? 8 : 6, cols = 4, width = cw - 1, height = 3, plan = wide ? [4, 3, 2, 2] : [6, 5, 4, 3]; const cards = plan.reduce((a, b) => a + b, 0); let left = N - cards * width * height; const head = width; left -= head * cols;
         const deep = Math.floor(left / (cw * cols)), gap = 1.1, list = [];
-        for (let c = 0; c < cols; c++) { for (let x = 0; x < cw; x++) for (let y = 0; y < deep; y++) list.push({ x: c * (cw + gap) + x, y: y + 2, colour: 'white', thick: 0.16, part: -1 }); for (let x = 0; x < head; x++) list.push({ x: c * (cw + gap) + x + (cw - head) / 2, y: 0.2, colour: ['cobalt', 'cobalt', 'cobalt', 'tomato'][c], thick: 0.36, part: -2 - c }); }
-        this.cards = []; let id = 0; plan.forEach((m, c) => { for (let k = 0; k < m; k++) { this.cards.push({ c, k }); for (let x = 0; x < width; x++) for (let y = 0; y < height; y++) list.push({ x: c * (cw + gap) + x + 0.5, y: 2.6 + k * (height + 0.75) + y, colour: c === 3 ? 'tomato' : 'cobalt', lift: 0.55, thick: 0.34, part: id }); id++; } });
+        for (let c = 0; c < cols; c++) { for (let x = 0; x < cw; x++) for (let y = 0; y < deep; y++) list.push({ x: c * (cw + gap) + x, y: y + 2, colour: 'white', thick: 0.16, part: -1 }); for (let x = 0; x < head; x++) list.push({ x: c * (cw + gap) + x + (cw - head) / 2, y: 0.2, colour: ['cobalt', 'cobalt', 'cobalt', 'yellow'][c], thick: 0.36, part: -2 - c }); }
+        this.cards = []; let id = 0; plan.forEach((m, c) => { for (let k = 0; k < m; k++) { this.cards.push({ c, k }); for (let x = 0; x < width; x++) for (let y = 0; y < height; y++) list.push({ x: c * (cw + gap) + x + 0.5, y: 2.6 + k * (height + 0.75) + y, colour: c === 3 ? 'yellow' : 'cobalt', lift: 0.55, thick: 0.34, part: id }); id++; } });
         Object.assign(this, { cw, gap, height, cols, room: Math.floor((deep + 0.15) / (height + 0.75)), clock: 0, held: null, box, touched: false }); lay({ w: cols * cw + (cols - 1) * gap, h: deep + 2, list }, box, { thick: 0.3 });
         this.first = this.cards.map((card) => ({ ...card }));
       },
-      place(id, extra = [0, 0, 0]) { const a = this.first[id], b = this.cards[id], dx = (b.c - a.c) * (this.cw + this.gap) * unit, dy = -(b.k - a.k) * (this.height + 0.75) * unit; for (let i = 0; i < N; i++) if (part[i] === id) { shift(i, dx + extra[0], dy + extra[1], extra[2]); T.tint(i, shade(rgb(b.c === this.cols - 1 ? 'tomato' : 'cobalt'), i)); } },
+      place(id, extra = [0, 0, 0]) { const a = this.first[id], b = this.cards[id], dx = (b.c - a.c) * (this.cw + this.gap) * unit, dy = -(b.k - a.k) * (this.height + 0.75) * unit; for (let i = 0; i < N; i++) if (part[i] === id) { shift(i, dx + extra[0], dy + extra[1], extra[2]); T.tint(i, shade(rgb(b.c === this.cols - 1 ? 'yellow' : 'cobalt'), i)); } },
       drop(id, c) { const card = this.cards[id], old = card.c; if (c !== old) { this.cards.forEach((o, j) => { if (o.c === old && o.k > card.k) { o.k--; this.place(j); } }); card.k = this.cards.filter((o) => o.c === c).length; card.c = c; } this.place(id); this.on?.(this.won()); },
       inside(c) { return this.cards.filter((o) => o.c === c).length; },
       won() { return this.inside(this.cols - 1); },

@@ -101,7 +101,7 @@ window.Tiles = function (canvas, count) {
   const wait = new Float32Array(count).fill(-1), kick = new Float32Array(count * 6), nudge = new Float32Array(count * 3), wave = new Float32Array(count * 3), side = new Uint8Array(count);
   const PULL = [62, 62, 62, 42, 42, 42, 90, 90, 90], DRAG = [12.4, 12.4, 12.4, 10.2, 10.2, 10.2, 17, 17, 17];
 
-  const me = { count, small, aim, now, nudge, wave, want, dirty: true, hub: [0, 0, 0], tilt: [0, 0], gloom: [0.16, 0.02, 0.02, 0.46], view: [1, 1] };
+  const me = { count, small, aim, now, nudge, wave, want, dirty: true, hub: [0, 0, 0], tilt: [0, 0], gloom: [0.05, 0.055, 0.06, 0.52], view: [1, 1] };
 
   /* Say where tile i goes next. It keeps doing what it was doing until fly() or place(). */
   me.set = (i, x, y, z, w, h, d, colour, { turnX = 0, turnZ = 0, print = 0, u = 0, v = 0 } = {}) => {

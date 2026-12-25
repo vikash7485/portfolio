@@ -110,7 +110,7 @@
     if (T && started && current === cue) go('skill:' + usual[k], cue);
   };
   names.forEach((n, k) => {
-    const [r, g, b] = S ? S.rgb(window.LOGOS[usual[k]][0][0]) : [0.16, 0.04, 0.05], bright = r * 0.3 + g * 0.59 + b * 0.11 > 0.6; n.style.setProperty('--c', `rgb(${r * 255} ${g * 255} ${b * 255})`); if (bright) n.style.setProperty('--t', '#2a0b0c');
+    const [r, g, b] = S ? S.rgb(window.LOGOS[usual[k]][0][0]) : [0.09, 0.1, 0.1], bright = r * 0.3 + g * 0.59 + b * 0.11 > 0.49; n.style.setProperty('--c', `rgb(${r * 255} ${g * 255} ${b * 255})`); if (bright) n.style.setProperty('--t', 'var(--ink)');
     const button = $('button', n); hover(button, () => pickSkill(k)); button.addEventListener('focus', () => pickSkill(k)); button.addEventListener('click', () => pickSkill(k));
   });
 
@@ -125,7 +125,8 @@
     const y = scrollY + focusLine(); let k = 0; tops.forEach((t, j) => { if (y >= t) k = j; }); const cue = cues[k];
     const here = cue.closest('section[id]'), link = $(`nav a[href="#${here.id}"]`); $$('nav a').forEach((a) => (a === link ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     current = cue; const top = sections.filter((s) => s.offsetTop <= scrollY + 8).pop() || sections[0];
-    $('meta[name="theme-color"]').content = getComputedStyle(top).getPropertyValue('--ground').trim(); // a phone's address bar takes the section's colour
+    const ground = getComputedStyle(top).getPropertyValue('--ground').trim().slice(1).match(/../g).map((c) => Math.round(parseInt(c, 16) * 0.917)); // the cement darkens it by this much
+    $('meta[name="theme-color"]').content = `rgb(${ground})`; // a phone's address bar takes the section's colour
     if (cue.dataset.scene === 'skills') {
       const s = cue.closest('.skills'), step = clamp(Math.floor(((scrollY - spots[k]) / Math.max(1, s.offsetHeight - view)) * usual.length), 0, usual.length - 1);
       if (step !== lastStep || !scene.startsWith('skill:')) { lastStep = step; pickSkill(step); }
@@ -150,7 +151,7 @@
     approve.addEventListener('click', () => { if (scene !== 'house') return; if (house.state === 'leak') house.approve(); else house.again(); if (calm.matches && house.state === 'fine') house.to('leak'); wake(); });
     const c = trial('chat'); c.buttons.forEach((b, k) => b.addEventListener('click', () => { if (scene !== 'chat') return; const n = chat.ask(k); c.say(`${n} of ${chat.many} messages match, so only those go back to the model.`); wake(); }));
     const w = trial('wave'), [a, z] = $$('input', w.el), trim = () => { wave.from = a.value / 100; wave.to = z.value / 100; w.say(`Trim this clip: you are keeping ${z.value - a.value}% of it.`); if (scene === 'wave') wave.trim(wave.from, wave.to); wake(); }; [a, z].forEach((i) => i.addEventListener('input', trim)); trim();
-    const d = trial('board'), stage = $('.projects .stage'); board.on = (n) => { d.say(`${n} deals won. Drag a deal towards the red column to win it.`); wake(); };
+    const d = trial('board'), stage = $('.projects .stage'); board.on = (n) => { d.say(`${n} deals won. Drag a deal towards the yellow column to win it.`); wake(); };
     d.buttons[0].addEventListener('click', () => { if (scene !== 'board') return; board.touched = true; board.hop(); wake(); });
     const at = (e) => { const x = e.clientX - W / 2, y = H / 2 - e.clientY; return [x, y]; };
     stage.addEventListener('pointerdown', (e) => { if (scene === 'board' && board.grab(...at(e))) { stage.setPointerCapture(e.pointerId); stage.classList.add('held'); wake(); } });

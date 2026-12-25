@@ -1,11 +1,12 @@
-/* One ground colour per section, one typeface, and buttons that look like the tiles. */
+/* Bare cement walls with one colour, yellow. One typeface, and buttons that look like the tiles. */
 :root {
-  --tomato: #ff5a36; --blush: #ffd9cf; --white: #fff; --cobalt: #1d34e6; --ink: #2a0b0c;
+  --yellow: #ffc21f; --white: #fbfbf9; --ink: #17191a; --stone: #e3e5e2; --lip: #b3b6b3; --shade: 18 20 22;
+  --wall: url(../assets/cement.webp) 0 0 / 1520px; /* a grey picture without seams, multiplied with the ground colour of each section */
   --edge: max(5vw, 20px); --stage: 100svh; color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; background: var(--tomato); -webkit-text-size-adjust: 100%; }
-body { margin: 0; overflow-x: clip; background: var(--tomato); color: var(--ink); font: 500 clamp(17px, min(1.3vw, 9px + 0.75vw), 30px)/1.5 "Mona Sans", "Segoe UI", system-ui, sans-serif; }
+html { scroll-behavior: smooth; background: #c1c3c1; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; color: var(--ink); font: 500 clamp(17px, min(1.3vw, 9px + 0.75vw), 30px)/1.5 "Mona Sans", "Segoe UI", system-ui, sans-serif; }
 h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 h1, h2, h3 { font-weight: 800; font-stretch: 112%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
@@ -27,25 +28,25 @@ canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index:
 
 /* buttons are tiles you can press */
 .key {
-  --face: var(--white); --side: #e2bdb2; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px;
+  --face: var(--white); --side: var(--lip); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px;
   background: var(--face); color: var(--ink); font: inherit; font-size: max(17px, 0.9em); font-weight: 700; text-decoration: none; cursor: pointer; touch-action: manipulation;
-  box-shadow: 0 5px 0 var(--side), 0 12px 18px -4px rgb(42 11 12 / 0.35); transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+  box-shadow: 0 5px 0 var(--side), 0 12px 18px -4px rgb(var(--shade) / 0.35); transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
 }
 .key.dark { --face: var(--ink); --side: #000; color: var(--white); }
-.try .key { --face: var(--tomato); --side: #c23a1a; }
-.key:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--side), 0 16px 22px -4px rgb(42 11 12 / 0.35); }
-.key:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--side), 0 4px 8px -2px rgb(42 11 12 / 0.4); }
+.try .key { --face: var(--yellow); --side: #c08c00; }
+.key:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--side), 0 16px 22px -4px rgb(var(--shade) / 0.35); }
+.key:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--side), 0 4px 8px -2px rgb(var(--shade) / 0.4); }
 .key:disabled { opacity: 0.55; cursor: default; transform: none; }
 .keys { display: flex; flex-wrap: wrap; gap: 16px 14px; max-width: none; }
 
 /* menu */
 header { position: fixed; z-index: 5; top: 18px; right: var(--edge); }
-nav { display: flex; background: var(--white); border-radius: 6px; box-shadow: 0 5px 0 #e2bdb2, 0 14px 20px -6px rgb(42 11 12 / 0.35); }
+nav { display: flex; background: var(--white); border-radius: 6px; box-shadow: 0 5px 0 var(--lip), 0 14px 20px -6px rgb(var(--shade) / 0.35); }
 nav a { padding: 11px 15px; font-size: max(16px, 0.84em); font-weight: 700; text-decoration: none; border-radius: 6px; }
-nav a:hover { background: var(--blush); }
+nav a:hover { background: var(--stone); }
 nav a[aria-current] { background: var(--ink); color: var(--white); }
 .menu { display: none; }
-.play::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--tomato); margin-right: 11px; }
+.play::before { content: ""; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--yellow); margin-right: 11px; }
 
 /* sections: words on one side, the stage for the tiles on the other */
 .band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -56,17 +57,17 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .tiles .stage img { opacity: 0; }
 .beat { min-height: 92svh; display: grid; align-content: center; justify-items: start; gap: 24px; }
 
-.home { --ground: var(--tomato); min-height: 100svh; }
+.home { --ground: #d2d5d2; min-height: 100svh; }
 .home .words { display: grid; align-content: center; justify-items: start; gap: 28px; padding-block: 96px 40px; }
-.band { background: var(--ground); }
-.about, .projects { --ground: var(--blush); }
-.skills { --ground: var(--white); background: var(--ground); }
-.source { --ground: var(--cobalt); color: var(--white); }
-.contact { --ground: var(--tomato); }
+.band { background: var(--ground) var(--wall); background-blend-mode: multiply; }
+.about, .projects { --ground: #e9ebe8; }
+.skills { --ground: #f3f4f2; }
+.source { --ground: #3d4245; color: var(--white); }
+.contact { --ground: #d2d5d2; }
 .source :focus-visible { outline-color: var(--white); }
 .about .words, .projects .words { padding-block: max(14svh, 82px) 30svh; }
 /* a strip of the section's own colour, so words slip away before they reach the menu; it starts above the first heading, never on it */
-.about .words::before, .source .words::before, .projects .words::before { content: ""; position: sticky; top: 0; z-index: 1; display: block; height: 82px; margin: -82px calc(var(--edge) * -1) 0 -2vw; background: var(--ground); }
+.about .words::before, .source .words::before, .projects .words::before { content: ""; position: sticky; top: 0; z-index: 1; display: block; height: 82px; margin: -82px calc(var(--edge) * -1) 0 -2vw; background: var(--ground) var(--wall); background-blend-mode: multiply; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
 .source .words::before { margin-block: 0 -82px; }
 .projects .words::before { margin-inline: calc(var(--edge) * -1) -2vw; }
 
@@ -79,7 +80,7 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .tiles .names { position: relative; padding-bottom: 5.2em; }
 .tiles .names li p::before { content: attr(data-of); font-weight: 800; }
 .tiles .names li p { position: absolute; left: 10px; bottom: 0; height: 3.6em; opacity: 0; visibility: hidden; font-weight: 550; line-height: 1.42; }
-.names button:hover { background: var(--blush); }
+.names button:hover { background: var(--stone); }
 .tiles .names .on button { background: var(--c, var(--ink)); color: var(--t, #fff); box-shadow: 0 5px 0 color-mix(in srgb, var(--c, #000) 70%, #000); }
 .tiles .names .on p { opacity: 1; visibility: visible; }
 
@@ -93,7 +94,7 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .repo a { display: block; padding: 15px 0 0; font-weight: 700; font-size: 1.08em; line-height: 1.3; text-decoration: none; }
 .repo a:hover { text-decoration: underline; }
 .repo span { display: block; padding: 3px 0 15px; font-size: max(16px, 0.86em); }
-.repo a::before { content: ""; display: inline-block; width: 0; height: 0.72em; margin-right: 0; background: var(--tomato); border-radius: 3px; transition: width 0.2s, margin 0.2s; }
+.repo a::before { content: ""; display: inline-block; width: 0; height: 0.72em; margin-right: 0; background: var(--yellow); border-radius: 3px; transition: width 0.2s, margin 0.2s; }
 .repo .on a::before { width: 0.72em; margin-right: 0.5em; }
 
 .projects h2 { font-size: clamp(24px, 2vw, 36px); letter-spacing: -0.02em; margin-bottom: -8px; }
@@ -102,7 +103,7 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .try { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; max-width: 36em; margin-top: 8px; padding: 20px 22px 26px; background: var(--white); border-radius: 8px; }
 .try p { flex: 1 0 100%; font-weight: 650; min-height: 1.6em; display: flex; align-items: center; }
 .try label { flex: 1 1 200px; display: grid; gap: 4px; font-size: 16px; font-weight: 700; }
-.try input { width: 100%; height: 44px; margin: 0; accent-color: var(--tomato); cursor: pointer; }
+.try input { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .stage.grab { cursor: grab; touch-action: pan-y; }
 .stage.held { cursor: grabbing; }
 
@@ -116,18 +117,18 @@ nav a[aria-current] { background: var(--ink); color: var(--white); }
 .links a:hover { background: var(--ink); color: var(--white); padding-inline: 14px; margin-inline: -14px; border-radius: 6px; }
 
 /* the 40-second version */
-.tour { position: fixed; z-index: 6; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; width: min(92vw, 860px); padding: 16px 18px 20px 26px; background: var(--ink); color: var(--white); border-radius: 8px; box-shadow: 0 18px 40px -8px rgb(42 11 12 / 0.6); overflow: hidden; }
+.tour { position: fixed; z-index: 6; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; width: min(92vw, 860px); padding: 16px 18px 20px 26px; background: var(--ink); color: var(--white); border-radius: 8px; box-shadow: 0 18px 40px -8px rgb(var(--shade) / 0.6); overflow: hidden; }
 .tour[hidden] { display: none; }
 .tour p { flex: 1; font-size: clamp(19px, 2vw, 30px); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; max-width: none; }
-.tour i { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--tomato); transform-origin: 0 0; transform: scaleX(0); }
+.tour i { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--yellow); transform-origin: 0 0; transform: scaleX(0); }
 
 /* phones and narrow windows: the stage stays on top and the words pass under it */
 @media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
-  :root { --stage: 40svh; }
+  :root { --stage: 40svh; --wall: url(../assets/cement.webp) 0 0 / 1100px; }
   html { scroll-padding-top: 40svh; }
   main > section { scroll-margin-top: -40svh; }
   .band { display: block; }
-  .stage { z-index: 2; background: var(--ground); }
+  .stage { z-index: 2; background: var(--ground) var(--wall); background-blend-mode: multiply; }
   .about .words::before, .source .words::before, .projects .words::before { display: none; }
   .words, .left .words { padding-inline: var(--edge); }
   .band:not(.left) { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
