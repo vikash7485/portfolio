@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vikash Kumar, resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,700;112.5,800&display=block">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink: #2a0b0c; --tomato: #ff5a36; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #fff; }
+body { width: 210mm; height: 297mm; padding: 13.5mm 60px 0; color: var(--ink); font: 400 9.7pt/1.42 "Mona Sans", "Segoe UI", sans-serif; font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-decoration-color: rgb(42 11 12 / 0.45); text-underline-offset: 1.6pt; }
+ul { list-style: none; }
+svg { position: absolute; right: 60px; top: 14.5mm; width: 19mm; height: 19mm; }
+h1 { font-size: 31pt; line-height: 1; font-weight: 800; font-stretch: 112.5%; letter-spacing: -0.04em; margin-left: -0.05em; }
+.role { font-size: 11pt; font-weight: 500; margin-top: 2.2mm; }
+.reach { margin-top: 2mm; display: flex; flex-wrap: wrap; column-gap: 5mm; row-gap: 0.3mm; max-width: 152mm; }
+.about { margin-top: 3.4mm; }
+h2 { font-size: 13pt; line-height: 1.1; font-weight: 800; font-stretch: 112.5%; letter-spacing: -0.025em; margin: 5.1mm 0 1.5mm; }
+h3 { font-size: 10pt; line-height: 1.35; font-weight: 700; display: flex; justify-content: space-between; gap: 5mm; }
+h3 .when { font-weight: 400; white-space: nowrap; }
+h3 .what { font-weight: 400; }
+.entry { margin-top: 1.9mm; }
+.entry:first-of-type { margin-top: 0; }
+.entry li { padding-left: 3.6mm; position: relative; }
+.entry li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 1px; background: var(--tomato); }
+b { font-weight: 700; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="9" fill="#ff5a36"/><g fill="#fff6f2"><rect x="7" y="7" width="9.2" height="9.2" rx="1.6"/><rect x="47.8" y="7" width="9.2" height="9.2" rx="1.6"/><rect x="7" y="17.2" width="9.2" height="9.2" rx="1.6"/><rect x="47.8" y="17.2" width="9.2" height="9.2" rx="1.6"/><rect x="17.2" y="27.4" width="9.2" height="9.2" rx="1.6"/><rect x="37.6" y="27.4" width="9.2" height="9.2" rx="1.6"/><rect x="17.2" y="37.6" width="9.2" height="9.2" rx="1.6"/><rect x="37.6" y="37.6" width="9.2" height="9.2" rx="1.6"/><rect x="27.4" y="47.8" width="9.2" height="9.2" rx="1.6"/></g></svg>
+
+<header>
+  <h1>Vikash Kumar</h1>
+  <p class="role">Student developer in Bangalore, India. Open to internships and jobs.</p>
+  <p class="reach"><a href="mailto:vikashkrr73@gmail.com">vikashkrr73@gmail.com</a> <a href="https://github.com/vikash7485">github.com/vikash7485</a> <a href="https://www.linkedin.com/in/vikash-k-4660b0384/">linkedin.com/in/vikash-k-4660b0384</a></p>
+  <p class="about">I build web apps and backend services, and I contribute to open source in Go, Rust, TypeScript and Python. I’m most interested in developer tools, cloud infrastructure and AI systems.</p>
+</header>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry"><h3><span>B.Tech in Computer Science (AI/ML)<span class="what">, Polaris School of Technology, Bangalore</span></span> <span class="when">2025 to 2029</span></h3></div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <p><b>Languages:</b> <span>Python, JavaScript, Golang, SQL, HTML, CSS</span></p>
+  <p><b>Web and databases:</b> <span>React, Node.js, Express, PostgreSQL, MongoDB</span></p>
+  <p><b>AI and data:</b> <span>GenAI, NumPy, Pandas</span></p>
+  <p><b>Tools:</b> <span>Git, GitHub, Kubernetes</span></p>
+</section>
+
+<section>
+  <h2>Open source: 16 pull requests merged into five projects</h2>
+  <div class="entry">
+    <h3><span><a href="https://github.com/pipe-cd/pipecd/pulls?q=is%3Apr+is%3Amerged+author%3Avikash7485">PipeCD</a> <span class="what">(Go, TypeScript), a CNCF Sandbox project for continuous delivery</span></span> <span class="when">10 merged, Aug to Dec 2026</span></h3>
+    <ul>
+      <li>Fixed quick sync picking up another stage’s timeout (<a href="https://github.com/pipe-cd/pipecd/pull/7688">#7688</a>).</li>
+      <li>Fixed Lambda image names when the registry has a port (<a href="https://github.com/pipe-cd/pipecd/pull/7613">#7613</a>).</li>
+      <li>Fixed three bugs in the web console (<a href="https://github.com/pipe-cd/pipecd/pull/7148">#7148</a>, <a href="https://github.com/pipe-cd/pipecd/pull/7168">#7168</a>, <a href="https://github.com/pipe-cd/pipecd/pull/7276">#7276</a>) and wrote tests for four of its functions.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/rust-lang/libc/pulls?q=is%3Apr+is%3Amerged+author%3Avikash7485">Rust libc</a> <span class="what">(Rust), the official bindings to operating system APIs</span></span> <span class="when">2 merged, Dec 2026</span></h3>
+    <ul>
+      <li>Added posix_spawn chdir bindings for FreeBSD, NetBSD and OpenBSD (<a href="https://github.com/rust-lang/libc/pull/5795">#5795</a>) and for Haiku (<a href="https://github.com/rust-lang/libc/pull/5817">#5817</a>).</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/fireform-core/fireform-backend/pulls?q=is%3Apr+is%3Amerged+author%3Avikash7485">FireForm</a> <span class="what">(Python), less paperwork for emergency departments</span></span> <span class="when">2 merged, Oct to Dec 2026</span></h3>
+    <ul>
+      <li>Stopped a bad purge request from deleting every form (<a href="https://github.com/fireform-core/fireform-backend/pull/712">#712</a>) and let forms be filled from a saved profile (<a href="https://github.com/fireform-core/fireform-backend/pull/771">#771</a>).</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/kividbio/kividb/pulls?q=is%3Apr+is%3Amerged+author%3Avikash7485">KiviDB</a> <span class="what">(Rust), a Redis-compatible database</span></span> <span class="when">1 merged, Nov 2026</span></h3>
+    <ul>
+      <li>Added a --ping health check for containers with no shell (<a href="https://github.com/kividbio/kividb/pull/791">#791</a>).</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/braidpool/braidpool/pulls?q=is%3Apr+is%3Amerged+author%3Avikash7485">Braidpool</a> <span class="what">(Rust), a peer-to-peer Bitcoin mining pool</span></span> <span class="when">1 merged, Nov 2026</span></h3>
+    <ul>
+      <li>Made an empty braid return an error instead of panicking (<a href="https://github.com/braidpool/braidpool/pull/654">#654</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <h3><span><a href="https://github.com/Ground-Pulse">GroundPulse</a> <span class="what">(TypeScript, Next.js, NestJS, PostgreSQL, Redis)</span></span> <span class="when">Oct to Nov 2026</span></h3>
+    <ul>
+      <li>Lets owners who live far away have a property inspected and repaired. An inspector fills in a checklist with photos, the property gets a health score, and no repair starts until the owner approves it.</li>
+      <li>Built with a teammate. Wrote the backend (login, permissions for four roles, background jobs, live notifications, audit log) and most of the interface. <a href="https://groundpulse-web.vercel.app">groundpulse-web.vercel.app</a></li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/vikash7485/Agentic-Long-Horizon-Memory">Agent memory</a> <span class="what">(Python, FAISS, NumPy, SQLite, OpenAI API)</span></span> <span class="when">Sep 2026</span></h3>
+    <ul>
+      <li>Helps an AI agent remember facts across long conversations: vector search brings back the messages that matter for each new question. Built with a teammate, with 18 unit tests.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/vikash7485/mediashift">MediaShift</a> <span class="what">(JavaScript, Node.js, Express, PostgreSQL, FFmpeg)</span></span> <span class="when">Jul to Aug 2026</span></h3>
+    <ul>
+      <li>Converts and trims audio and video, makes memes and burns in AI captions, with live progress over WebSockets, sign-in and plan limits. <a href="https://mediashift-two.vercel.app">mediashift-two.vercel.app</a></li>
+    </ul>
+  </div>
+  <div class="entry">
+    <h3><span><a href="https://github.com/vikash7485/startup-crm">Startup CRM</a> <span class="what">(React, Tailwind CSS, Node.js, Express, MongoDB)</span></span> <span class="when">Mar to May 2026</span></h3>
+    <ul>
+      <li>Keeps a small team’s sales in one place: a lead list, a drag-and-drop deals board and a dashboard of key numbers. Login uses JWT and hashed passwords.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>CodeChef and YouTube</h2>
+  <div class="entry"><ul>
+    <li>962 problems solved on CodeChef, with the gold Problem Solver badge. <a href="https://www.codechef.com/users/iamvkr_1">codechef.com/users/iamvkr_1</a></li>
+    <li>Foundrill, my channel of short true stories: 70 videos, more than 270,000 views. <a href="https://www.youtube.com/@foundrill">youtube.com/@foundrill</a></li>
+  </ul></div>
+</section>
+</body>
+</html>
